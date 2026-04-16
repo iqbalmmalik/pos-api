@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1;
 use App\Helpers\ApiResponse;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\AutenticateUserRequest;
+use App\Http\Resources\UserResource;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -31,9 +32,25 @@ class AuthController extends Controller
         return ApiResponse::success(
             [
                 'token' => $token,
-                'user' => $user,
+                'user' => new UserResource($user),
             ],
             'Login successfull'
         );
+    }
+
+    //get user profile
+    public function getProfile(Request $request)
+    {
+        return ApiResponse::success(
+            new UserResource($request->user()),
+            'User Data'
+        );
+    }
+
+    //logut
+    public function logout(Request $request)
+    {
+        $request->user()->currentAccessToken()->delete();
+        return ApiResponse::success(null, 'Logout Succesfull');
     }
 }

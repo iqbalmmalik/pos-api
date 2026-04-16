@@ -6,4 +6,9 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
     Route::post('/login', [AuthController::class, 'login']);
+
+    Route::middleware('auth:sanctum')->group(function () {
+        Route::get('/my-profile', [AuthController::class, 'getProfile']);
+        Route::post('/logout', [AuthController::class, 'logout']);
+    });
 });
