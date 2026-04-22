@@ -7,6 +7,13 @@ use Illuminate\Database\Eloquent\Model;
 class ProductCategory extends Model
 {
     //
+    public function scopeSearch($query, $search)
+    {
+        return $query->when($search, function ($query, $search) {
+            $query->where('name', 'like', "%{$search}%");
+        });
+    }
+
     protected $fillable = [
         'image',
         'name',
